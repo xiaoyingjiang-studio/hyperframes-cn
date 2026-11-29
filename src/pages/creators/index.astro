@@ -3,39 +3,37 @@ import StudioLayout from '../../ui/StudioLayout.astro';
 import { creatorGuides, handbook } from '../../lib/creator-guides';
 import '../../styles/creator-guides.css';
 
-const sections = [
-  { key: '市场', title: '海外市场机会', id: 'markets' },
-  { key: '案例', title: '海外成功案例', id: 'cases' },
-  { key: '准备', title: '开始前判断', id: 'before' },
-  { key: '改编', title: '本地化拆解', id: 'adapt' },
-  { key: '复盘', title: '试运营复盘', id: 'experiments' },
-].map(section => ({ ...section, guides: creatorGuides.filter(guide => guide.section === section.key) }))
-  .filter(section => section.guides.length);
+const topics = new Map([
+  ['市场', { label: '市场观察', anchor: 'markets' }],
+  ['案例', { label: '出海案例', anchor: 'cases' }],
+  ['准备', { label: '出海自查', anchor: 'before' }],
+  ['改编', { label: '改编指南', anchor: 'adapt' }],
+  ['复盘', { label: '试运营复盘', anchor: 'experiments' }],
+]);
+const feed = [...creatorGuides].reverse();
+const firstByTopic = new Map(creatorGuides.map(guide => [guide.section, guide.id]));
 ---
 <StudioLayout title={handbook.title} description={handbook.answer}>
-  <section class="creator-wrap guide-hub-hero" aria-labelledby="handbook-title">
-    <div>
+  <div class="creator-wrap guide-hub">
+    <header class="guide-hub-intro">
       <h1 id="handbook-title">{handbook.title}</h1>
       <p class="guide-deck answer-summary">{handbook.answer}</p>
-      <div class="creator-actions">
-        <a class="creator-button creator-primary" href="/creators/readiness/">先做出海自查</a>
-        <a class="creator-text-link" href="#adapt">看一次完整改编</a>
-      </div>
+    </header>
+    <div class="guide-feed">
+      {feed.map((guide, index) => {
+        const topic = topics.get(guide.section);
+        return <article
+          id={firstByTopic.get(guide.section) === guide.id ? topic?.anchor : undefined}
+          class:list={['guide-entry', { 'guide-entry-with-cover': guide.cover }]}
+          aria-labelledby={`${guide.id}-title`}>
+          <div>
+            {topic && <p class="guide-entry-topic">{topic.label}</p>}
+            <h2 id={`${guide.id}-title`}><a href={guide.route}>{guide.title}</a></h2>
+            <p class="guide-entry-summary">{guide.answer}</p>
+          </div>
+          {guide.cover && <img src={guide.cover.src} alt="" width={guide.cover.width} height={guide.cover.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />}
+        </article>;
+      })}
     </div>
-    <figure class="guide-hub-image">
-      <img src="/media/xiaoyingjiang-creator.webp" srcset="/media/xiaoyingjiang-creator-mobile.webp 768w, /media/xiaoyingjiang-creator.webp 1440w" sizes="(max-width: 760px) 90vw, 46vw" width="1440" height="960" alt="麦克风和绘制知识视频分镜的数位屏" />
-    </figure>
-  </section>
-
-  <div class="creator-wrap guide-hub-library">
-    {sections.map(section => <section class="guide-shelf" id={section.id} aria-labelledby={`${section.id}-title`}>
-      <h2 id={`${section.id}-title`}>{section.title}</h2>
-      <div class="guide-entries">
-        {section.guides.map(guide => <article class="guide-entry">
-          <h3><a href={guide.route}>{guide.title}</a></h3>
-          <p>{guide.answer}</p>
-        </article>)}
-      </div>
-    </section>)}
   </div>
 </StudioLayout>

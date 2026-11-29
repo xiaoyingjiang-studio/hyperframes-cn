@@ -6,15 +6,19 @@ const studioImage = {
   imageHeight: 960,
 };
 
-export const creatorGuidePages = guides.map(guide => ({
-  ...guide,
-  validation: /** @type {{ mode: string, checkedAt: string, revision: string, digest: string } | undefined} */ ('validation' in guide ? guide.validation : undefined),
-  ...studioImage,
-  id: `creator-${guide.slug}`,
-  route: `/creators/${guide.slug}/`,
-  file: `src/content/creators/${guide.slug}.md`,
-  kind: 'article',
-}));
+export const creatorGuidePages = guides.map(guide => {
+  const cover = 'cover' in guide ? guide.cover : undefined;
+  return {
+    ...guide,
+    cover,
+    validation: /** @type {{ mode: string, checkedAt: string, revision: string, digest: string } | undefined} */ ('validation' in guide ? guide.validation : undefined),
+    ...(cover ? { image: cover.src, imageWidth: cover.width, imageHeight: cover.height } : studioImage),
+    id: `creator-${guide.slug}`,
+    route: `/creators/${guide.slug}/`,
+    file: `src/content/creators/${guide.slug}.md`,
+    kind: 'article',
+  };
+});
 
 export const landingPages = [
   {

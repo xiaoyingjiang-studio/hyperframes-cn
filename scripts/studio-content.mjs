@@ -53,6 +53,7 @@ if (mode !== 'collect' && configured()) {
       };
       const next = topic.next.filter(slug => guides.some(row => row.slug === slug));
       const updated = { slug: topic.slug, section: topic.section, next, sources: draft.sources, validation: { mode: 'independent-model-and-evidence', checkedAt: now.toISOString(), revision: topic.revision } };
+      if (guide?.cover) updated.cover = guide.cover;
       if (guide?.reviewedAt) updated.reviewedAt = guide.reviewedAt;
       updated.validation.digest = studioDigest(updated, draft.body, intent);
       delete state.tasks[topic.slug];

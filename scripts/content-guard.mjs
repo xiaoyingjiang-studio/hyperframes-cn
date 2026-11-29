@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { file, json } from './lib/io.mjs';
-import { assertStudioGuide, regionalTopic, studioSlug } from './lib/studio-content.mjs';
+import { assertStudioGuide, hasStudioReadingStructure, regionalTopic, studioSlug } from './lib/studio-content.mjs';
 
 const base = process.env.CONTENT_BASE_SHA;
 if (!/^[a-f0-9]{40}$/.test(base || '')) throw new Error('需要固定基线 CONTENT_BASE_SHA');
@@ -42,7 +42,9 @@ if (recoverySha) {
   const expected = policy.topics.find(row => row.slug === slug) || regionalTopic(slug);
   if (!guide || !intent || !expected || expected.section !== guide.section || expected.question !== intent.question ||
       guide.validation?.mode !== 'independent-model-and-evidence' ||
-      (oldGuide && !oldGuide.validation) || oldGuide?.reviewedAt !== guide.reviewedAt) throw new Error('自动任务不能修改人工文章、实核日期或已登记问题');
-  assertStudioGuide(guide, await readFile(file(path), 'utf8'), intent);
+      (oldGuide && !oldGuide.validation) || oldGuide?.reviewedAt !== guide.reviewedAt || !isDeepStrictEqual(oldGuide?.cover, guide.cover)) throw new Error('自动任务不能修改人工文章、实核日期、配图或已登记问题');
+  const body = await readFile(file(path), 'utf8');
+  assertStudioGuide(guide, body, intent);
+  if (!hasStudioReadingStructure(body)) throw new Error('自动文章缺少可扫读的清单或表格');
 }
 console.log(`工作室内容边界检查通过：${slug}`);
