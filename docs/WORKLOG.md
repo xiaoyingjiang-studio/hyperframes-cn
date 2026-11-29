@@ -255,6 +255,8 @@
 - 按用户反馈将出海总览改为逐篇浏览，新收录文章在前，分类、标题、摘要和可选配图随条目展示。五篇标题从读者关心的结果或选择起笔。科普动画和多语观看两篇分别加入专题配图、发展时间线与数据对照表。稳定文章地址和主问题继续使用。
 - 从团队官网核对科普动画案例的历史订阅里程碑并登记实核日期。自动写作与独立核验覆盖标题承诺、时间和指标口径，以及步骤或表格的扫读价值。程序检查结构并保护编辑登记的配图。
 - 本地依次通过 `pnpm check`、`pnpm test`、`pnpm build`、`pnpm test:indexing` 和 `pnpm test:e2e`。浏览器 8 项通过、2 项按设备跳过，实看桌面总览、市场文首屏和 320px 案例页。
+- [PR #36](https://github.com/xiaoyingjiang-studio/hyperframes-cn/pull/36) 的预览与[生产部署](https://github.com/xiaoyingjiang-studio/hyperframes-cn/actions/runs/46211652117)通过。[数学动画案例预演](https://github.com/xiaoyingjiang-studio/hyperframes-cn/actions/runs/46211447110)通过独立核验，产出三步列表和对照表。[市场预演](https://github.com/xiaoyingjiang-studio/hyperframes-cn/actions/runs/46211578397)成功返回草稿，但人工复核发现把原文 60 billion 美元写成了 60 亿美元。预演稿未发布。新增金额换算程序校验及回归，覆盖标题、摘要与正文。
+- [首次重跑](https://github.com/xiaoyingjiang-studio/hyperframes-cn/actions/runs/46211962432)正确换算为 600 亿美元。人工复核同样发现报告的生态总量不足以证明特定岗位供给缺口，因此在主题证据范围中明确区分总体规模、自报调查和可验证的机会假设。预演稿未发布。
 
 ## 后续记录模板
 

@@ -73,6 +73,41 @@ test('a reader can scan a genuine comparison or sequence, while prose and code e
   assert.ok(!hasStudioReadingStructure('\x60\x60\x60markdown\n' + table + '\n\x60\x60\x60'));
 });
 
+test('USD claims in headline, summary or body must match the source magnitude before model review', async () => {
+  const source = 'In 2025 the ecosystem contributed over $60 billion to the U.S. GDP.';
+  const topic = {
+    slug: 'youtube-us-creator-economy',
+    section: '市场',
+    question: '创作者经济报告显示怎样的市场机会？',
+    required: ['report'],
+    evidence: [{ id: 'report', label: 'YouTube', url: reportUrl, files: [{ path: 'article', text: source }] }],
+  };
+  const useAmount = value => `报告中的 ${value} 美元说明了什么`;
+  const valid = { title: useAmount('600 亿'), answer, body };
+  const cases = [
+    { ...valid, title: useAmount('60 亿') },
+    { ...valid, answer: answer + '报告显示 GDP 贡献超过 60 亿美元。' },
+    { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 60 亿美元。' },
+    { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 **60 亿**美元。' },
+    { ...valid, body: body + '\n\n| 指标 | 数值 |\n| --- | --- |\n| GDP 贡献 | **60**亿美元 |\n| 范围 | 美国 |' },
+  ];
+  for (const candidate of cases) {
+    let reviews = 0;
+    await assert.rejects(draftStudio(topic, {
+      call: async instructions => {
+        if (instructions.startsWith('独立核验')) reviews++;
+        return candidate;
+      },
+    }), /美元金额与原文数量级不符/);
+    assert.equal(reviews, 0);
+  }
+  const reference = { sourceId: 'report', paragraph: 0 };
+  const review = { supported: true, issues: [], evidence: { answer: [reference], first: [reference], second: [reference] } };
+  const published = { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 **600 亿**美元。' };
+  const draft = await draftStudio(topic, { call: async instructions => instructions.startsWith('独立核验') ? review : published });
+  assert.equal(draft.title, valid.title);
+});
+
 test('independent rejection blocks fabricated gains and digest binds article, summary, and sources', async () => {
   const [topic] = (await collectStudio(registry, {}, { fetcher, now })).topics;
   const create = { title: '多语言音轨与海外观看机会', answer, body };
