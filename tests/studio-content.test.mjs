@@ -88,6 +88,8 @@ test('USD claims in headline, summary or body must match the source magnitude be
     { ...valid, title: useAmount('60 亿') },
     { ...valid, answer: answer + '报告显示 GDP 贡献超过 60 亿美元。' },
     { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 60 亿美元。' },
+    { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 **60 亿**美元。' },
+    { ...valid, body: body + '\n\n| 指标 | 数值 |\n| --- | --- |\n| GDP 贡献 | **60**亿美元 |\n| 范围 | 美国 |' },
   ];
   for (const candidate of cases) {
     let reviews = 0;
@@ -101,7 +103,8 @@ test('USD claims in headline, summary or body must match the source magnitude be
   }
   const reference = { sourceId: 'report', paragraph: 0 };
   const review = { supported: true, issues: [], evidence: { answer: [reference], first: [reference], second: [reference] } };
-  const draft = await draftStudio(topic, { call: async instructions => instructions.startsWith('独立核验') ? review : valid });
+  const published = { ...valid, body: body + '\n\n报告显示 GDP 贡献超过 **600 亿**美元。' };
+  const draft = await draftStudio(topic, { call: async instructions => instructions.startsWith('独立核验') ? review : published });
   assert.equal(draft.title, valid.title);
 });
 

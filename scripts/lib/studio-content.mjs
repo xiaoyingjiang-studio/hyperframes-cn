@@ -222,7 +222,13 @@ export function hasStudioReadingStructure(body, tree = fromMarkdown(body)) {
   });
 }
 
-function assertStudioUsdAmounts(candidate, passages, bareUsd) {
+function studioArticleText(node) {
+  if (!node.children) return node.value ?? '';
+  const separator = ['heading', 'paragraph', 'emphasis', 'strong'].includes(node.type) ? '' : '\n';
+  return node.children.map(studioArticleText).join(separator);
+}
+
+function assertStudioUsdAmounts(candidate, tree, passages, bareUsd) {
   const number = String.raw`\d+(?:,\d{3})*(?:\.\d+)?`;
   const chinese = new Map([['万亿', 1e12], ['亿', 1e8], ['千万', 1e7], ['百万', 1e6], ['十万', 1e5], ['万', 1e4], ['千', 1e3]]);
   const english = new Map([['trillion', 1e12], ['billion', 1e9], ['million', 1e6], ['thousand', 1e3]]);
@@ -236,7 +242,7 @@ function assertStudioUsdAmounts(candidate, passages, bareUsd) {
     ...Array.from(text.matchAll(enAmount), ([, prefixDigits, prefixUnit, suffixDigits, suffixUnit]) =>
       amount(prefixDigits || suffixDigits, prefixUnit || suffixUnit, english)),
   ];
-  const claims = collectAmounts([candidate.title, candidate.answer, candidate.body].join('\n'));
+  const claims = collectAmounts([candidate.title, candidate.answer, studioArticleText(tree)].join('\n'));
   if (!claims.length) return;
   const supported = new Set(passages.flatMap(source => source.paragraphs.flatMap(({ text }) => collectAmounts(text))));
   const unsupported = [...new Set(claims.filter(value => !supported.has(value)))];
@@ -273,7 +279,7 @@ export async function draftStudio(topic, { existing, questions, budget = new Bud
       if (hasLink(tree)) throw new Error('候选正文包含未经登记的链接或媒体');
       if (!hasStudioReadingStructure(candidate.body, tree)) throw new Error('正文需要三步以上的有序清单或至少两行数据的表格');
       if (topic.subject && candidate.title.trim().toLowerCase().startsWith(topic.subject.toLowerCase())) throw new Error('案例标题先写可查证的结果或创作者关心的选择');
-      assertStudioUsdAmounts(candidate, passages, topic.slug === 'youtube-us-creator-economy');
+      assertStudioUsdAmounts(candidate, tree, passages, topic.slug === 'youtube-us-creator-economy');
       const headings = [...candidate.body.matchAll(/^## (.+)$/gm)].map(match => match[1].trim());
       if (headings.length !== 2) throw new Error('正文需要恰好两个带证据的二级标题，行动建议放在第二节结尾');
       const required = { answer: 'answer', first: headings[0], second: headings[1] };

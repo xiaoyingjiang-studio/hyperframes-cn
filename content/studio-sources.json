@@ -39,7 +39,7 @@
       "slug": "youtube-us-creator-economy",
       "section": "市场",
       "question": "YouTube 的美国创作者经济报告能说明哪些海外商业机会？",
-      "sourceScope": "GDP 和全时等值岗位说明美国创意生态的整体规模。有频道的中小企业对触达新受众的反馈是自报调查。报告提到频道雇人、租场地和使用供应商的现象；剪辑或本地化供给缺口需要另外的证据。围绕已有中文作品提出一个可验证的机会假设。",
+      "sourceScope": "GDP 和全时等值岗位说明美国创意生态的整体规模。有频道的中小企业对触达新受众的反馈是自报调查。报告提到频道雇人、租场地和使用供应商，未披露频道是否外购剪辑或本地化。用已有中文作品如何测试新受众来解释机会，市场试验与报告结论分别写。",
       "required": ["youtube-impact"],
       "keywords": ["impact report", "creator economy"],
       "evidenceTerms": ["2025", "GDP", "creators", "revenue", "Oxford Economics", "jobs"],
