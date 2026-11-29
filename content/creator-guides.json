@@ -63,9 +63,16 @@
       "mode": "source-editor-reviewed",
       "checkedAt": "2026-11-28T12:17:32.414Z",
       "revision": "b895460b4d3ab4b5df3dd76d373bbf4a54bb00f51934bf5e12f7373205640475",
-      "digest": "5d0671ac7f8808a5d1d1213d57130edda4289644e5bda17fcb1636b3fc483621"
+      "digest": "89e9aaaf15bf5f8f72b2efe3fdb40a079e49dcc4ac33272620f8a6f039cb3816"
     },
-    "reviewedAt": "2026-11-28"
+    "reviewedAt": "2026-11-28",
+    "cover": {
+      "src": "/media/creators/youtube-multilingual-knowledge-reach.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "同一张知识视频画面向外延伸出三组不同波形的音轨",
+      "caption": "小影匠配图示意。"
+    }
   },
   {
     "slug": "kurzgesagt-animation-business",
@@ -84,8 +91,15 @@
       "mode": "source-editor-reviewed",
       "checkedAt": "2026-11-28T12:20:01.770Z",
       "revision": "04e64cff511397d071c9967f9930d256ce6d22f92ce9e9a046c81254bd71ea9e",
-      "digest": "339833fce762b3d1dbec44bc621c6ad583958d5ba292b709d3bfb6032945b0c4"
+      "digest": "1337bd8ea0e39648cadc10d67a2f09ae2dc55555eac5aef5e2b1d6d54092c0db"
     },
-    "reviewedAt": "2026-11-28"
+    "reviewedAt": "2026-11-29",
+    "cover": {
+      "src": "/media/creators/kurzgesagt-animation-business.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "纸面上的科普分镜从铅笔草图逐格变成彩色动画场景",
+      "caption": "小影匠配图示意。"
+    }
   }
 ]

@@ -17,3 +17,10 @@ python scripts/generate-favicon.py
 ```
 
 原图在构建目录之外保存，避免作为页面资源下载。提供者授权本次网站使用；本说明不新增其他用途的许可。
+
+## 出海案例与指南文章配图
+
+两张 960 × 640 WebP 使用内置 ImageGen 分别生成，用于总览文章列表和对应正文。正文图注标为小影匠配图示意。
+
+- `public-studio/media/creators/kurzgesagt-animation-business.webp`。生成方向为从大学作业到科普动画的俯视创作桌，手绘分镜过渡为完成的科普图形。暖米色、锈橙、深紫，画面无文字、商标和原频道角色。
+- `public-studio/media/creators/youtube-multilingual-knowledge-reach.webp`。生成方向为一个知识视频的播放图形延伸出三组不同音轨波形。纸艺拼贴，青色和暖白，画面无文字、旗帜、标志和真实产品界面。

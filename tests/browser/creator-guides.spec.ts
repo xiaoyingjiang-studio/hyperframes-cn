@@ -6,6 +6,7 @@ const routes = [
   '/creators/subtitles-or-dubbing/',
 ];
 const marketArticle = '/creators/youtube-multilingual-knowledge-reach/';
+const caseArticle = '/creators/kurzgesagt-animation-business/';
 const libraryTitle = '出海案例与指南';
 
 test('案例与指南可从导航进入，文章层级清楚并回到合作入口', async ({ page }, info) => {
@@ -18,13 +19,20 @@ test('案例与指南可从导航进入，文章层级清楚并回到合作入�
   }
   await expect(page).toHaveURL(/\/creators\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(libraryTitle);
-  await expect(page.locator('.guide-hub-image figcaption')).toHaveCount(0);
+  const caseCard = page.locator('.guide-feed > article').filter({ has: page.locator(`a[href="${caseArticle}"]`) });
+  await expect(caseCard.getByRole('heading')).not.toHaveText(/^Kurzgesagt/i);
+  await caseCard.locator('img').scrollIntoViewIfNeeded();
+  await expect.poll(() => caseCard.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('.guide-hub-hero, .guide-shelf')).toHaveCount(0);
   for (const route of routes) await expect(page.locator(`.guide-entry a[href="${route}"]`)).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `artifacts/qa/creator-guides-${info.project.name}.png`, fullPage: true, animations: 'disabled' });
 
   await page.locator(`.guide-entry a[href="${marketArticle}"]`).click();
   await expect(page.getByRole('navigation', { name: '面包屑' }).getByRole('link', { name: libraryTitle })).toHaveAttribute('href', '/creators/');
+  await expect(page.locator('.guide-article-figure img')).toHaveAttribute('alt', /音轨/);
+  await expect(page.locator('.guide-prose :is(table, ol)').first()).toBeVisible();
   const reading = await page.locator('.guide-article').evaluate(article => {
     const title = article.querySelector('h1')!;
     const heading = article.querySelector('.guide-prose h2')!;
@@ -46,7 +54,7 @@ test('案例与指南可从导航进入，文章层级清楚并回到合作入�
   await page.screenshot({ path: `artifacts/qa/creator-market-${info.project.name}.png`, animations: 'disabled' });
   await page.getByRole('navigation', { name: '面包屑' }).getByRole('link', { name: libraryTitle }).click();
 
-  await page.getByRole('link', { name: '先做出海自查' }).click();
+  await page.locator(`.guide-entry a[href="${routes[0]}"]`).click();
   await expect(page).toHaveURL(/\/creators\/readiness\/$/);
   await expect(page.getByRole('table')).toContainText('持续供稿');
   if (info.project.name === 'desktop') {
@@ -96,6 +104,12 @@ test('文章表格、来源和可引用正文在手机无 JavaScript 时可用',
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: `artifacts/qa/creator-${entry.id.slice(8)}-320.png`, fullPage: true, animations: 'disabled' });
     }
+    await page.goto(caseArticle);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/^Kurzgesagt/i);
+    await expect(page.locator('.guide-prose :is(table, ol)').first()).toBeVisible();
+    await page.screenshot({ path: 'artifacts/qa/creator-case-320.png', fullPage: true, animations: 'disabled' });
+    await expect(page.locator('.guide-article-figure img')).toHaveAttribute('alt', /分镜/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   } finally {
     await context.close();
   }

@@ -25,6 +25,7 @@
     },
     {
       "slug": "kurzgesagt-animation-business",
+      "subject": "Kurzgesagt",
       "section": "案例",
       "question": "Kurzgesagt 怎样把动画科普做成跨语种的创作生意？",
       "required": ["kurzgesagt-about"],
@@ -45,6 +46,7 @@
     },
     {
       "slug": "3blue1brown-math-animation",
+      "subject": "3Blue1Brown",
       "section": "案例",
       "question": "3Blue1Brown 怎样把数学动画副项目发展为持续创作？",
       "required": ["3blue1brown-about", "3blue1brown-lessons"],

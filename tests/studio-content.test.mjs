@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectStudio, draftStudio, studioDigest, assertStudioGuide } from '../scripts/lib/studio-content.mjs';
+import { collectStudio, draftStudio, studioDigest, assertStudioGuide, hasStudioReadingStructure } from '../scripts/lib/studio-content.mjs';
 
 const reportUrl = 'https://blog.youtube/news-and-events/example/';
 const quote = 'Creators uploading Multi-language Audio tracks saw over 25% of watch time come from views in the non-primary language.';
@@ -63,7 +63,15 @@ test('response order does not change chosen sources and previously published evi
 });
 
 const answer = '平台披露的数字描述上传多语言音轨者的观看组成，可以用来理解跨语种观众的观看机会，具体到自己的作品仍需小范围验证。';
-const body = '## 数据范围\n\n' + answer.repeat(4) + '\n\n## 如何先试\n\n' + answer.repeat(4);
+const body = '## 数据范围\n\n' + answer.repeat(4) + '\n\n## 如何先试\n\n' + answer.repeat(4) + '\n\n1. 选一条作品。\n2. 准备另一种语言的开头。\n3. 记录理解反馈。';
+
+test('a reader can scan a genuine comparison or sequence, while prose and code examples do not pass', () => {
+  const table = '| 方案 | 适用情况 |\n| --- | --- |\n| 字幕 | 画面能讲清楚 |\n| 配音 | 关键解释依赖旁白 |';
+  assert.ok(hasStudioReadingStructure(table));
+  assert.ok(hasStudioReadingStructure(body));
+  assert.ok(!hasStudioReadingStructure(answer));
+  assert.ok(!hasStudioReadingStructure('\x60\x60\x60markdown\n' + table + '\n\x60\x60\x60'));
+});
 
 test('independent rejection blocks fabricated gains and digest binds article, summary, and sources', async () => {
   const [topic] = (await collectStudio(registry, {}, { fetcher, now })).topics;

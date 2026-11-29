@@ -26,6 +26,9 @@ for (const guide of creatorGuidePages) {
   if (new Set(guide.next).size !== guide.next.length || guide.next.length > 2 || guide.next.some(slug => slug === guide.slug || !declaredSlugs.has(slug))) throw new Error(`延伸阅读无效：${guide.id}`);
   if (guide.sources.length && !/^\d{4}-\d{2}-\d{2}$/.test(guide.reviewedAt ?? '') && !/^\d{4}-\d{2}-\d{2}T/.test(guide.validation?.checkedAt ?? '')) throw new Error(`来源缺少核对日期：${guide.id}`);
   if (guide.sources.some(source => !source.label || !source.url.startsWith('https://'))) throw new Error(`来源链接无效：${guide.id}`);
+  const cover = guide.cover;
+  if (cover && (!/^\/media\/creators\/[a-z0-9-]+\.webp$/.test(cover.src) || !cover.alt?.trim() || !cover.caption?.trim() ||
+    !Number.isInteger(cover.width) || !Number.isInteger(cover.height) || cover.width <= 0 || cover.height <= 0)) throw new Error(`文章配图登记不完整：${guide.id}`);
   const body = await readFile(file(guide.file), 'utf8');
   if (body.trim().length < 350 || /^#\s+/m.test(body)) throw new Error(`文章缺少可用正文或重复主标题：${guide.id}`);
   if (guide.validation) assertStudioGuide(guide, body, intents.find(intent => intent.id === guide.id));

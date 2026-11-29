@@ -43,6 +43,10 @@ const clauseEnd = guide.title.indexOf('，') + 1;
             <summary>本文目录</summary>
             <ul>{headings.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
           </details>
+          {guide.cover && <figure class="guide-article-figure">
+            <img src={guide.cover.src} alt={guide.cover.alt} width={guide.cover.width} height={guide.cover.height} decoding="async" />
+            <figcaption>{guide.cover.caption}</figcaption>
+          </figure>}
           <div class="guide-prose"><Content /></div>
 
           {guide.sources.length > 0 && <section class="guide-sources source-meta" aria-labelledby="sources">
